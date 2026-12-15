@@ -85,6 +85,7 @@ section>h2{font-family:var(--font-mono);font-size:.78rem;font-weight:500;letter-
 /* projects */
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .project{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.project.wide{grid-column:1/-1}
 .project h3{font-size:1.15rem;font-weight:700;margin:0 0 8px}
 .project p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -169,6 +170,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-fa
   <section id="projects">
     <h2>Projects</h2>
     <div class="body projects">
+      <article class="project wide">
+        <h3>Currently</h3>
+        <p>A live social platform I helped build from the start as a founding employee and later led as Senior Android Lead, with a team of 30+ developers. Featured on Shark Tank India Season 5. See it at <a href="https://currently.club" target="_blank" rel="noopener">currently.club</a>.</p>
+        <ul class="chips"><li>1 Million+ downloads</li><li>4.5 stars on Play Store</li><li>Shark Tank India S5</li></ul>
+      </article>
       <article class="project">
         <h3>Offline food delivery app</h3>
         <p>A personal Android project that keeps browsing and ordering flows working without a network connection.</p>
