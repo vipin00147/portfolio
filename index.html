@@ -324,50 +324,57 @@ header{
 }
 
 
-/* CUSTOM CURSOR — desktop pointer only; touch and reduced-motion stay native */
+/* ARROW TAIL CURSOR — neon motion trail for mouse and trackpad */
 @media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
-  html.has-custom-cursor,
-  html.has-custom-cursor body,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button{cursor:none!important}
-  .cursor-dot,.cursor-ring{
-    position:fixed;left:0;top:0;z-index:1000;pointer-events:none;
-    border-radius:50%;opacity:0;will-change:transform,opacity;
-    transform:translate3d(-120px,-120px,0) translate(-50%,-50%);
+  html.has-arrow-cursor,
+  html.has-arrow-cursor body,
+  html.has-arrow-cursor a,
+  html.has-arrow-cursor button,
+  html.has-arrow-cursor input,
+  html.has-arrow-cursor textarea,
+  html.has-arrow-cursor select{cursor:none!important}
+  .cursor-trail{
+    position:fixed;inset:0;width:100%;height:100%;z-index:998;
+    pointer-events:none;opacity:0;overflow:visible;
   }
-  .cursor-dot{
-    width:7px;height:7px;background:var(--acid);
-    box-shadow:0 0 14px rgba(215,255,88,.7);
-    transition:opacity .18s ease,width .2s ease,height .2s ease,background .2s ease;
+  .arrow-cursor{
+    position:fixed;left:0;top:0;width:30px;height:38px;z-index:999;
+    pointer-events:none;opacity:0;will-change:transform,opacity;
+    transform:translate3d(-100px,-100px,0);
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));
+    transition:opacity .16s ease,filter .2s ease;
   }
-  .cursor-ring{
-    width:38px;height:38px;
-    border:1px solid rgba(215,255,88,.72);
-    background:rgba(215,255,88,.045);
-    box-shadow:0 0 24px rgba(215,255,88,.08),inset 0 1px 0 rgba(255,255,255,.24);
-    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-    transition:width .24s cubic-bezier(.2,.7,.2,1),height .24s cubic-bezier(.2,.7,.2,1),
-      border-color .24s ease,background .24s ease,box-shadow .24s ease,opacity .18s ease;
+  .arrow-cursor svg{display:block;width:100%;height:100%;overflow:visible}
+  .arrow-cursor .arrow-body{
+    fill:#f6f3ec;stroke:#111117;stroke-width:2.1;
+    stroke-linejoin:round;stroke-linecap:round;
   }
-  html.cursor-visible .cursor-dot,html.cursor-visible .cursor-ring{opacity:1}
-  html.cursor-hover .cursor-ring{
-    width:58px;height:58px;border-color:var(--violet);
-    background:rgba(164,139,255,.11);
-    box-shadow:0 0 34px rgba(164,139,255,.2),inset 0 1px 0 rgba(255,255,255,.32);
+  .arrow-cursor .arrow-highlight{
+    fill:none;stroke:var(--acid);stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round;
   }
-  html.cursor-hover .cursor-dot{
-    width:4px;height:4px;background:var(--violet);
-    box-shadow:0 0 15px rgba(164,139,255,.9);
+  .arrow-cursor:before{
+    content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;
+    border:1px solid rgba(215,255,88,.7);border-radius:50%;
+    opacity:0;transform:scale(.45);
   }
-  html.cursor-pressed .cursor-ring{
-    width:30px;height:30px;background:rgba(215,255,88,.2);
-    border-color:var(--acid);
+  html.arrow-cursor-visible .arrow-cursor,
+  html.arrow-cursor-visible .cursor-trail{opacity:1}
+  html.arrow-cursor-hover .arrow-cursor{
+    filter:drop-shadow(0 0 9px rgba(215,255,88,.62));
+  }
+  html.arrow-cursor-hover .arrow-body{fill:var(--acid)}
+  html.arrow-cursor-pressed .arrow-cursor:before{
+    animation:arrow-click .42s cubic-bezier(.16,.8,.3,1) forwards;
+  }
+  @keyframes arrow-click{
+    0%{opacity:.8;transform:scale(.45)}
+    100%{opacity:0;transform:scale(2.1)}
   }
 }
 @media (pointer:coarse),(prefers-reduced-motion:reduce){
-  .cursor-dot,.cursor-ring{display:none!important}
+  .cursor-trail,.arrow-cursor{display:none!important}
 }
-
 </style>
 </head>
 <body>
@@ -636,55 +643,108 @@ header{
 </footer>
 
 
-<div class="cursor-ring" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
+<canvas class="cursor-trail" aria-hidden="true"></canvas>
+<div class="arrow-cursor" aria-hidden="true">
+  <svg viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg">
+    <path class="arrow-body" d="M3 2.5L3 30.2L10.4 22.8L17 36.5L23 33.6L16.4 20L27.6 19.2Z"/>
+    <path class="arrow-highlight" d="M7.3 8.1L7.3 23.8L11 20.1L16.7 31.8"/>
+  </svg>
+</div>
 
 <script>
 (() => {
 
-  // Custom cursor for mouse/trackpad users; native cursor remains on touch and reduced-motion devices.
+  // Arrow Tail cursor: luminous canvas trail with a custom arrow pointer.
+  // Native cursor stays enabled for touch devices and reduced-motion preferences.
   const finePointer = window.matchMedia("(pointer:fine) and (hover:hover)").matches;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (finePointer && !reducedMotion) {
-    const ring = document.querySelector(".cursor-ring");
-    const dot = document.querySelector(".cursor-dot");
+    const canvas = document.querySelector(".cursor-trail");
+    const arrow = document.querySelector(".arrow-cursor");
     const root = document.documentElement;
-    if (ring && dot) {
-      root.classList.add("has-custom-cursor");
-      let pointerX = -120, pointerY = -120, ringX = pointerX, ringY = pointerY;
-      let frame = 0;
-      const moveRing = () => {
-        ringX += (pointerX - ringX) * 0.2;
-        ringY += (pointerY - ringY) * 0.2;
-        ring.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
-        if (Math.abs(pointerX - ringX) > 0.1 || Math.abs(pointerY - ringY) > 0.1) {
-          frame = requestAnimationFrame(moveRing);
-        } else {
-          frame = 0;
-        }
+    const ctx = canvas?.getContext("2d");
+    if (canvas && arrow && ctx) {
+      root.classList.add("has-arrow-cursor");
+      let points = [];
+      let animationFrame = 0;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const resizeCanvas = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
-      window.addEventListener("pointermove", event => {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        dot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
-        root.classList.add("cursor-visible");
-        if (!frame) frame = requestAnimationFrame(moveRing);
-      }, { passive: true });
-      document.addEventListener("pointerover", event => {
-        if (event.target.closest("a,button,[role='button'],input,textarea,select,summary")) {
-          root.classList.add("cursor-hover");
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      const drawTrail = () => {
+        animationFrame = 0;
+        ctx.clearRect(0, 0, width, height);
+        if (points.length > 1) {
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          for (let i = 0; i < points.length - 1; i++) {
+            const a = points[i];
+            const b = points[i + 1];
+            const progress = (i + 1) / points.length;
+            const alpha = Math.min(a.life, b.life) * (0.12 + progress * 0.72);
+            if (alpha < 0.015) continue;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = "rgba(215,255,88," + alpha.toFixed(3) + ")";
+            ctx.lineWidth = 1 + progress * 4.2;
+            ctx.shadowColor = "rgba(215,255,88," + (alpha * 0.8).toFixed(3) + ")";
+            ctx.shadowBlur = 5 + progress * 13;
+            ctx.stroke();
+          }
         }
+        ctx.shadowBlur = 0;
+        points.forEach(point => point.life *= 0.89);
+        points = points.filter(point => point.life > 0.025);
+        if (points.length > 1) animationFrame = requestAnimationFrame(drawTrail);
+      };
+
+      const scheduleTrail = () => {
+        if (!animationFrame) animationFrame = requestAnimationFrame(drawTrail);
+      };
+
+      window.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const x = event.clientX;
+        const y = event.clientY;
+        arrow.style.transform = "translate3d(" + (x - 3) + "px," + (y - 2) + "px,0)";
+        root.classList.add("arrow-cursor-visible");
+        points.push({ x: x, y: y, life: 1 });
+        if (points.length > 24) points.shift();
+        scheduleTrail();
+      }, { passive: true });
+
+      const interactiveSelector = "a,button,[role='button'],input,textarea,select,summary";
+      document.addEventListener("pointerover", event => {
+        const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+        if (target?.closest(interactiveSelector)) root.classList.add("arrow-cursor-hover");
       });
       document.addEventListener("pointerout", event => {
-        if (event.target.closest("a,button,[role='button'],input,textarea,select,summary") &&
-            !event.relatedTarget?.closest?.("a,button,[role='button'],input,textarea,select,summary")) {
-          root.classList.remove("cursor-hover");
+        const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+        const next = event.relatedTarget instanceof Element ? event.relatedTarget : null;
+        if (target?.closest(interactiveSelector) && !next?.closest(interactiveSelector)) {
+          root.classList.remove("arrow-cursor-hover");
         }
       });
-      window.addEventListener("pointerdown", () => root.classList.add("cursor-pressed"));
-      window.addEventListener("pointerup", () => root.classList.remove("cursor-pressed"));
-      document.addEventListener("pointerleave", () => root.classList.remove("cursor-visible"));
-      document.addEventListener("pointerenter", () => root.classList.add("cursor-visible"));
+      window.addEventListener("pointerdown", () => root.classList.add("arrow-cursor-pressed"));
+      window.addEventListener("pointerup", () => root.classList.remove("arrow-cursor-pressed"));
+      document.addEventListener("pointerleave", () => {
+        root.classList.remove("arrow-cursor-visible");
+        points = [];
+        ctx.clearRect(0, 0, width, height);
+      });
     }
   }
 
