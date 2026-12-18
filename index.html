@@ -213,6 +213,116 @@ footer{border-top:1px solid var(--line);padding:25px 0 36px;display:flex;justify
   *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* GLASS LAYER — translucent surfaces, soft refraction and luminous edges */
+:root{
+  --glass-bg:rgba(32,32,44,.56);
+  --glass-bg-strong:rgba(28,28,40,.74);
+  --glass-stroke:rgba(255,255,255,.17);
+  --glass-shine:rgba(255,255,255,.28);
+  --glass-shadow:0 22px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.10);
+}
+header{
+  background:rgba(17,17,23,.58);
+  border-bottom-color:rgba(255,255,255,.12);
+  box-shadow:0 8px 32px rgba(0,0,0,.12);
+}
+.nav-cta,.btn-secondary{
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(16px) saturate(145%);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+}
+.hero-tag{
+  background:rgba(255,255,255,.045);
+  border-color:rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 30px rgba(0,0,0,.12);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.art-caption{
+  box-shadow:10px 12px 35px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.impact-card,.story-copy,.project,.stack-wrap,.stack-cell,.education-row{
+  position:relative;
+  isolation:isolate;
+  border-color:var(--glass-stroke);
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.impact-card{
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025)),rgba(30,30,42,.62);
+}
+.impact-card:first-child{
+  background:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.04)),rgba(215,255,88,.86);
+}
+.impact-card:nth-child(3){
+  background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.035)),rgba(164,139,255,.82);
+}
+.story-copy{
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018)),rgba(29,29,40,.68);
+}
+.experience-item{
+  position:relative;
+  transition:padding .25s,background .25s,border-color .25s;
+  border-color:rgba(255,255,255,.12);
+}
+.experience-item:hover{
+  padding-left:18px;
+  padding-right:18px;
+  background:linear-gradient(100deg,rgba(164,139,255,.09),rgba(255,255,255,.025));
+  border-bottom-color:rgba(164,139,255,.38);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.project{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015)),rgba(29,29,40,.66);
+}
+.project-body{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  border-top:1px solid rgba(255,255,255,.09);
+}
+.project.featured{
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.01)),rgba(32,33,42,.72);
+}
+.project:hover{
+  border-color:rgba(215,255,88,.62);
+  box-shadow:0 28px 75px rgba(0,0,0,.28),0 0 0 1px rgba(215,255,88,.08),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.tag,.exp-tag{
+  background:rgba(255,255,255,.045);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.stack-wrap{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02)),rgba(29,29,40,.62);
+}
+.stack-cell{
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012)),rgba(25,25,35,.72);
+  box-shadow:none;
+}
+.stack-cell:hover{
+  background:linear-gradient(145deg,rgba(164,139,255,.17),rgba(255,255,255,.035)),rgba(36,35,49,.78);
+}
+.education-row{
+  background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.02)),rgba(29,29,40,.65);
+}
+.contact-card{
+  box-shadow:0 30px 85px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.38);
+}
+.btn-primary{
+  box-shadow:0 8px 25px rgba(215,255,88,.15),inset 0 1px 0 rgba(255,255,255,.42);
+}
+.btn-secondary:hover,.nav-cta:hover{
+  box-shadow:0 0 0 1px rgba(164,139,255,.18),0 12px 32px rgba(164,139,255,.10);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .impact-card,.story-copy,.project,.stack-wrap,.stack-cell,.education-row,header{
+    background-color:rgba(29,29,40,.96);
+  }
+}
+
 </style>
 </head>
 <body>
