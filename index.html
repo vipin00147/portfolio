@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111117">
-<meta name="description" content="Vipin Kumar — Senior Android Engineer and Mobile Engineering Lead. Building thoughtful mobile products, leading teams and scaling user experiences.">
+<meta name="theme-color" content="#111314">
+<meta name="description" content="Vipin Kumar is a Senior Android Engineer and Mobile Engineering Lead with 6+ years of experience building Android products, shaping architecture and leading engineering teams.">
 <meta property="og:title" content="Vipin Kumar — Mobile Engineer & Product Builder">
 <meta property="og:description" content="Six years building Android products. 1M+ app downloads. 30+ developers led.">
 <meta property="og:type" content="website">
@@ -456,6 +456,532 @@ header{
   .hero-avatar-image{animation:none}
 }
 
+
+/* ── CLASSIC EDITION: one restrained visual language across the page ── */
+:root{
+  --bg:#111314;
+  --bg2:#171b1c;
+  --panel:#1a1f20;
+  --panel2:#222827;
+  --ink:#f0eee7;
+  --muted:#b7b5ab;
+  --soft:#858378;
+  --line:rgba(240,238,231,.13);
+  --acid:#cbd3a3;
+  --violet:#a9a0b5;
+  --coral:#c88f7c;
+  --glass-bg:rgba(30,35,34,.58);
+  --glass-bg-strong:rgba(25,30,29,.82);
+  --glass-stroke:rgba(240,238,231,.14);
+  --glass-shine:rgba(255,255,255,.2);
+  --glass-shadow:0 18px 52px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);
+  --max:1280px;
+}
+html{scroll-padding-top:96px}
+body{
+  background:
+    radial-gradient(ellipse at 82% 6%,rgba(169,160,181,.075),transparent 35%),
+    radial-gradient(ellipse at 12% 32%,rgba(203,211,163,.045),transparent 32%),
+    var(--bg);
+  line-height:1.65;
+}
+body:before{opacity:.32;background-size:64px 64px}
+body:after{opacity:.055}
+a{transition:color .2s ease}
+a:hover{color:var(--acid)}
+::selection{background:var(--acid);color:#171b19}
+
+header{
+  height:82px;
+  background:rgba(17,19,20,.76);
+  border-bottom:1px solid rgba(240,238,231,.1);
+  box-shadow:0 10px 36px rgba(0,0,0,.12);
+  backdrop-filter:blur(24px) saturate(125%);
+  -webkit-backdrop-filter:blur(24px) saturate(125%);
+}
+.brand{font-size:1.12rem;letter-spacing:-.075em}
+.brand b{color:var(--acid)}
+.nav-links{gap:clamp(13px,2vw,27px);font-size:.64rem;color:#aaa99f;letter-spacing:.075em}
+.nav-links a:hover{color:var(--ink)}
+.nav-state{color:#a9a89e}
+.nav-state:before{background:var(--acid);box-shadow:0 0 10px rgba(203,211,163,.45)}
+.nav-cta{
+  border:1px solid rgba(203,211,163,.38);
+  color:var(--ink);
+  border-radius:999px;
+  padding:11px 17px;
+  background:rgba(255,255,255,.035);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.nav-cta:hover{background:var(--acid);border-color:var(--acid);color:#171b19}
+
+.hero{
+  min-height:700px;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(22px,3vw,52px);
+  padding:82px 0 72px;
+}
+.hero-topline{margin-bottom:29px}
+.hero-topline .eyebrow{color:#d2d0c6;letter-spacing:.13em}
+.dot{background:var(--acid);box-shadow:0 0 11px rgba(203,211,163,.5)}
+.hero h1{
+  font-size:clamp(3.65rem,6.4vw,6.65rem);
+  line-height:.88;
+  letter-spacing:-.09em;
+  font-weight:650;
+  margin-bottom:28px;
+}
+.hero h1 .outline{
+  -webkit-text-stroke:1.15px rgba(240,238,231,.66);
+  color:transparent;
+}
+.hero h1 .acid{color:#d3d9b3}
+.hero h1 .period{color:var(--coral)}
+.hero-intro{
+  max-width:570px;
+  color:#c2c0b7;
+  font-size:clamp(.96rem,1.1vw,1.07rem);
+  line-height:1.86;
+  margin-bottom:27px;
+}
+.hero-intro strong{color:var(--ink)}
+.btn{
+  padding:14px 21px;
+  border-radius:999px;
+  font-size:.65rem;
+  letter-spacing:.045em;
+  font-weight:500;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:#e8e6dc;
+  color:#181c1a;
+  border-color:#e8e6dc;
+  box-shadow:0 9px 26px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn-primary:hover{background:#fffdf5;color:#181c1a}
+.btn-secondary{
+  background:rgba(255,255,255,.045);
+  border-color:rgba(240,238,231,.2);
+  color:var(--ink);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.btn-secondary:hover{border-color:var(--acid);color:var(--acid)}
+.hero-foot{margin-top:34px;gap:21px;color:#9b998f}
+.hero-foot a{border-color:rgba(240,238,231,.18)}
+.hero-foot a:hover{color:var(--acid);border-color:var(--acid)}
+
+.hero-art{min-height:540px}
+.art-halo{
+  width:min(43vw,510px);
+  background:radial-gradient(circle,rgba(169,160,181,.13),rgba(169,160,181,.025) 50%,transparent 72%);
+}
+.art-frame{
+  width:min(100%,565px);
+  transform:none;
+  animation:artFloat 9s ease-in-out infinite;
+}
+.art-frame svg{filter:saturate(.78) contrast(.98)}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.art-caption{
+  background:rgba(28,33,31,.84);
+  color:var(--ink);
+  border:1px solid rgba(203,211,163,.38);
+  border-radius:7px;
+  transform:rotate(-2deg);
+  box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.art-side-label{color:#99978e}
+.art-index{color:#c0b6ce}
+.scroll-cue{color:#aaa89f}
+.scroll-cue span{background:var(--acid)}
+
+.ticker{
+  transform:none;
+  margin:0;
+  color:#aaa89e;
+  background:rgba(255,255,255,.018);
+  border-top:1px solid rgba(240,238,231,.11);
+  border-bottom:1px solid rgba(240,238,231,.11);
+}
+.ticker-track{
+  padding:14px 0;
+  gap:30px;
+  font-size:.64rem;
+  font-weight:400;
+  letter-spacing:.16em;
+  animation-duration:44s;
+}
+.ticker-track i{color:var(--acid);font-size:.8rem}
+.section{padding-top:122px}
+.section-head{
+  grid-template-columns:92px minmax(0,1fr) 300px;
+  gap:26px;
+  margin-bottom:38px;
+}
+.section-no{color:var(--acid);font-size:.63rem;letter-spacing:.14em}
+.section-title{
+  font-size:clamp(2.55rem,4.35vw,4.35rem);
+  line-height:1;
+  letter-spacing:-.075em;
+  font-weight:600;
+  text-transform:none;
+}
+.section-title em{color:#c2b6ce}
+.section-desc{color:#aaa89f;font-size:.83rem;line-height:1.85}
+
+.impact-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.impact-card,
+.impact-card:first-child,
+.impact-card:nth-child(3){
+  min-height:192px;
+  padding:24px 25px;
+  color:var(--ink);
+  border:1px solid rgba(240,238,231,.13);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012)),rgba(27,32,31,.76);
+  box-shadow:0 18px 46px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.impact-card .stat-label{color:#aaa89f;opacity:1;letter-spacing:.12em}
+.impact-number,
+.impact-card:first-child .impact-number,
+.impact-card:nth-child(3) .impact-number{
+  color:#efede5;
+  font-size:clamp(2.55rem,4.2vw,4.2rem);
+  letter-spacing:-.085em;
+  margin:25px 0 11px;
+}
+.impact-note{color:#aaa89f;opacity:1;max-width:190px;line-height:1.6}
+.impact-mark{color:var(--acid);opacity:.55}
+
+.story-grid{grid-template-columns:.9fr 1.1fr;gap:15px}
+.story-visual{
+  min-height:410px;
+  border:1px solid rgba(240,238,231,.12);
+  border-radius:16px;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 76% 40%,rgba(169,160,181,.18),transparent 32%),
+    linear-gradient(145deg,#292c2b,#1b2020 72%);
+}
+.story-visual:before{
+  width:370px;height:370px;right:-110px;top:30px;
+  border-color:rgba(203,211,163,.26);
+  box-shadow:0 0 0 35px rgba(203,211,163,.025),0 0 0 70px rgba(169,160,181,.025),0 0 0 105px rgba(203,211,163,.02);
+}
+.story-visual:after{
+  width:145px;height:145px;right:56px;top:145px;
+  background:radial-gradient(circle,rgba(203,211,163,.35),rgba(169,160,181,.08) 68%,transparent 72%);
+  opacity:.8;
+}
+.story-label{color:#bcb9af;font-size:.61rem;letter-spacing:.13em}
+.story-monogram{
+  font-size:clamp(3.5rem,6.5vw,5.9rem);
+  line-height:.83;
+  letter-spacing:-.09em;
+  font-weight:650;
+  color:#f0eee7;
+}
+.story-monogram span{color:var(--acid)}
+.story-bottom{color:#b4b1a7;font-size:.6rem;letter-spacing:.11em}
+.story-copy{
+  padding:clamp(27px,4.2vw,52px);
+  border:1px solid rgba(240,238,231,.13);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012)),rgba(27,32,31,.78);
+  box-shadow:var(--glass-shadow);
+}
+.story-copy h3{
+  font-size:clamp(1.75rem,2.7vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.065em;
+}
+.story-copy h3 span{color:#d1d8ae}
+.story-copy p{color:#b6b4aa;font-size:.88rem;line-height:1.9}
+.story-links{color:var(--acid);font-size:.62rem;letter-spacing:.08em}
+.story-links a{border-color:rgba(203,211,163,.32)}
+
+.approach-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.approach-grid .stack-cell{
+  min-height:218px;
+  padding:26px;
+  border-radius:14px;
+  border:1px solid rgba(240,238,231,.13);
+  background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(27,32,31,.72);
+  box-shadow:var(--glass-shadow);
+}
+.approach-grid .stack-cell h4{font-size:1.25rem;letter-spacing:-.045em}
+.approach-grid .stack-cell p{font-size:.8rem;line-height:1.8}
+.stack-cell .micro{color:#c1b5cc}
+
+.experience-list{border-top:1px solid rgba(240,238,231,.16)}
+.experience-item{
+  padding:31px 18px;
+  margin:0 -18px;
+  border-bottom:1px solid rgba(240,238,231,.13);
+  border-radius:8px;
+}
+.experience-item:hover{
+  padding-left:26px;padding-right:26px;
+  background:linear-gradient(90deg,rgba(203,211,163,.045),rgba(169,160,181,.035));
+  border-bottom-color:rgba(203,211,163,.25);
+}
+.exp-no{color:var(--acid);font-size:.64rem;letter-spacing:.1em}
+.exp-main h3{font-size:clamp(1.45rem,2.1vw,1.95rem);letter-spacing:-.055em}
+.exp-main .exp-role{color:#c3b8cd;font-size:.62rem;letter-spacing:.1em}
+.exp-main p,.exp-main ul{color:#b6b4aa;font-size:.84rem;line-height:1.85}
+.exp-date{
+  display:inline-block;
+  justify-self:end;
+  padding:8px 11px;
+  border:1px solid rgba(240,238,231,.12);
+  border-radius:8px;
+  background:rgba(255,255,255,.025);
+  color:#a9a79e;
+  font-size:.6rem;
+}
+
+.project-grid{grid-template-columns:1.12fr .88fr;gap:15px}
+.project{
+  border-radius:16px;
+  border-color:rgba(240,238,231,.13);
+  background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(27,32,31,.74);
+  box-shadow:0 18px 48px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.project:hover{
+  transform:translateY(-4px);
+  border-color:rgba(203,211,163,.36);
+  box-shadow:0 24px 58px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.project.featured{
+  min-height:0;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.01)),rgba(27,32,31,.8);
+}
+.project-visual{overflow:hidden}
+.featured .project-visual{
+  background:
+    radial-gradient(circle at 18% 20%,rgba(255,255,255,.25),transparent 25%),
+    linear-gradient(140deg,#c7bca6,#aab39a 62%,#c2b5a4);
+}
+.project-visual.freshbasket{
+  background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.42),transparent 24%),linear-gradient(135deg,#b9c8a4,#d5d2b9 55%,#d4b5a2);
+}
+.project-visual.vmx{background:linear-gradient(135deg,#a9a0b5,#bbb2c5 58%,#d1c5b7)}
+.project-body{padding:27px 28px 30px}
+.project.featured .project-body{padding:32px}
+.project-index{color:var(--acid);font-size:.6rem;letter-spacing:.14em}
+.project h3{
+  font-size:clamp(1.55rem,2.3vw,2.2rem);
+  line-height:1.08;
+  letter-spacing:-.06em;
+}
+.project p{font-size:.83rem;line-height:1.85;color:#b8b6ac}
+.project.featured p{font-size:.87rem}
+.project-tags{gap:7px;margin-top:19px}
+.tag{
+  color:#c9c7bd;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(240,238,231,.13);
+  border-radius:999px;
+  padding:6px 9px;
+  font-size:.55rem;
+  letter-spacing:.075em;
+}
+.project-link{color:#d1d8ae;font-size:.62rem;letter-spacing:.095em}
+.project-link:hover{color:#fff}
+.project-actions{gap:19px}
+.phone-scene{
+  border-radius:27px;
+  box-shadow:18px 22px 48px rgba(34,31,25,.22),0 0 0 1px rgba(255,255,255,.22);
+}
+.float-chip{
+  border-radius:8px;
+  background:rgba(26,29,27,.92);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 14px 28px rgba(0,0,0,.18);
+  backdrop-filter:blur(12px);
+}
+.currently-gallery{gap:13px;padding:0 32px 32px}
+.currently-shot{border-radius:11px;border-color:rgba(240,238,231,.14)}
+.currently-shot a{background:#151a1a}
+.currently-shot figcaption{color:#a9a79d}
+
+.stack-wrap{
+  padding:clamp(26px,4.2vw,48px);
+  border:1px solid rgba(240,238,231,.14);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),rgba(27,32,31,.75);
+}
+.stack-top h3{font-size:clamp(1.9rem,3vw,2.65rem);letter-spacing:-.065em}
+.stack-top p{color:#aaa89f;line-height:1.85}
+.stack-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:11px;
+  background:transparent;
+  border:0;
+}
+.stack-cell{
+  min-height:150px;
+  padding:22px;
+  border-radius:12px;
+  border:1px solid rgba(240,238,231,.12);
+  background:rgba(255,255,255,.025);
+  box-shadow:none;
+}
+.stack-cell:hover{background:rgba(203,211,163,.055);border-color:rgba(203,211,163,.25)}
+.stack-cell h4{font-size:1.08rem;letter-spacing:-.035em}
+.stack-cell p{color:#aaa89f;font-size:.76rem;line-height:1.8}
+
+.education-row{
+  padding:30px 32px;
+  border-radius:14px;
+  border:1px solid rgba(240,238,231,.13);
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),rgba(27,32,31,.76);
+}
+.education-row h3{font-size:1.3rem;letter-spacing:-.04em}
+.education-row p{color:#aaa89f}
+.edu-score{color:#d2d8b4;font-size:2.7rem}
+
+.contact-card{
+  padding:clamp(34px,6vw,74px);
+  border:1px solid rgba(240,238,231,.22);
+  border-radius:18px;
+  background:linear-gradient(130deg,#e7e4d9,#d4d8c0 72%,#d7d0c5);
+  color:#1b201d;
+  box-shadow:0 26px 75px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.contact-card:after{
+  color:rgba(27,32,29,.055);
+  font-size:clamp(4.5rem,12vw,11rem);
+}
+.contact-card .micro{color:rgba(27,32,29,.62)}
+.contact-card h2{font-size:clamp(3rem,6.3vw,6.2rem);letter-spacing:-.085em}
+.contact-card p{color:rgba(27,32,29,.74);font-size:.89rem}
+.contact-actions .btn{
+  background:#1a201c;
+  color:#f0eee7;
+  border-color:#1a201c;
+}
+.contact-actions .btn:hover{background:transparent;color:#1a201c}
+.contact-actions .btn.alt{
+  background:rgba(255,255,255,.22);
+  color:#1a201c;
+  border-color:rgba(26,32,28,.25);
+}
+.contact-actions .btn.alt:hover{background:#1a201c;color:#f0eee7}
+
+footer{
+  padding:27px 0 38px;
+  color:#858378;
+  font-size:.6rem;
+  border-top:1px solid rgba(240,238,231,.12);
+}
+.footer-links a:hover{color:var(--acid)}
+:focus-visible{
+  outline:2px solid var(--acid);
+  outline-offset:4px;
+  border-radius:5px;
+}
+
+@media(max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px}
+  .hero h1{font-size:clamp(3.4rem,6.2vw,5.7rem)}
+  .section-head{grid-template-columns:76px minmax(0,1fr) 250px;gap:18px}
+  .impact-board{gap:10px}
+  .project-grid{grid-template-columns:1.08fr .92fr}
+}
+@media(max-width:820px){
+  .nav-links{gap:12px;font-size:.58rem}
+  .nav-state{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding:74px 0 58px;gap:18px}
+  .hero-copy{max-width:760px}
+  .hero h1{font-size:clamp(4rem,11vw,6.4rem)}
+  .hero-art{min-height:450px}
+  .art-frame{width:min(78%,540px)}
+  .section-head{grid-template-columns:70px minmax(0,1fr);gap:16px}
+  .section-desc{grid-column:2;max-width:560px}
+  .impact-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story-grid{grid-template-columns:.8fr 1.2fr}
+  .experience-item{grid-template-columns:70px minmax(0,1fr) 160px;gap:18px}
+  .stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  header{height:70px}
+  .nav-links{top:70px;background:rgba(20,23,23,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .hero{padding-top:64px}
+  .hero h1{font-size:clamp(3.8rem,13vw,6rem)}
+  .hero-art{min-height:390px}
+  .art-frame{width:min(86%,520px)}
+  .section{padding-top:96px}
+  .section-head{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:28px}
+  .section-no{padding-bottom:2px}
+  .section-desc{grid-column:auto;margin-top:4px}
+  .story-grid{grid-template-columns:1fr}
+  .story-visual{min-height:300px}
+  .story-copy{min-height:0}
+  .approach-grid{grid-template-columns:1fr}
+  .approach-grid .stack-cell{min-height:0}
+  .experience-item{grid-template-columns:48px minmax(0,1fr);gap:13px;padding:25px 8px;margin:0 -8px}
+  .exp-date{grid-column:2;justify-self:start;margin-top:-5px}
+  .project-grid{grid-template-columns:1fr}
+  .project.featured{grid-row:auto}
+  .project.featured .project-visual{height:370px}
+  .stack-top{display:block}
+  .stack-top p{margin-top:14px}
+  .stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-card{grid-template-columns:1fr}
+  .contact-actions{flex-direction:row;flex-wrap:wrap}
+  .contact-actions .btn{flex:1}
+}
+@media(max-width:520px){
+  :root{--pad:19px}
+  .nav-cta{display:none}
+  .hero h1{font-size:clamp(3.35rem,14.5vw,4.8rem);letter-spacing:-.085em}
+  .hero-art{min-height:300px}
+  .art-frame{width:96%}
+  .art-caption{right:0;bottom:0;font-size:.56rem;padding:10px 12px}
+  .hero-foot{gap:13px;flex-wrap:wrap;font-size:.56rem}
+  .ticker-track{font-size:.57rem;gap:20px}
+  .section{padding-top:84px}
+  .section-title{font-size:clamp(2.35rem,10vw,3.5rem)}
+  .impact-board{gap:8px}
+  .impact-card,.impact-card:first-child,.impact-card:nth-child(3){min-height:150px;padding:17px}
+  .impact-number,.impact-card:first-child .impact-number,.impact-card:nth-child(3) .impact-number{font-size:2.5rem;margin:20px 0 8px}
+  .story-visual{min-height:270px;padding:23px}
+  .story-monogram{font-size:3.6rem}
+  .project-body,.project.featured .project-body{padding:23px}
+  .project.featured .project-visual{height:320px}
+  .currently-gallery{grid-template-columns:1fr;padding:0 18px 20px;gap:9px}
+  .currently-shot img{height:auto;max-height:460px;aspect-ratio:4/5}
+  .stack-wrap{padding:21px}
+  .stack-grid{grid-template-columns:1fr}
+  .stack-cell{min-height:0;padding:19px}
+  .education-row{padding:22px;align-items:flex-start;flex-direction:column}
+  .contact-card{padding:29px 23px}
+  .contact-card h2{font-size:clamp(2.7rem,12vw,4.5rem)}
+  .contact-actions{flex-direction:column}
+  .contact-actions .btn{flex:auto}
+  footer{display:block;line-height:2.3}
+  .footer-links{margin-top:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+  .art-frame,.hero-avatar-image{animation:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .story-copy,.impact-card,.project,.stack-wrap,.stack-cell,.education-row,header{
+    background-color:#1b2020;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -463,7 +989,7 @@ header{
   <div class="container nav">
     <a class="brand" href="#top" aria-label="Vipin Kumar home">VK<b>®</b></a>
     <nav class="nav-links" id="siteNav" aria-label="Main navigation">
-      <a href="#story">THE PERSON</a><a href="#experience">EXPERIENCE</a><a href="#work">SELECTED WORK</a><a href="#stack">TOOLKIT</a><a href="#contact">CONTACT</a>
+      <a href="#story">ABOUT</a><a href="#approach">APPROACH</a><a href="#experience">EXPERIENCE</a><a href="#work">WORK</a><a href="#stack">TOOLKIT</a><a href="#contact">CONTACT</a>
     </nav>
     <div class="nav-right">
       <span class="nav-state">AVAILABLE FOR THE RIGHT BUILD</span>
@@ -486,7 +1012,7 @@ header{
       <div class="hero-foot"><a href="https://www.linkedin.com/in/vipin-kumar-5572111a4" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="https://github.com/vipin00147" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://vmxclusive.com" target="_blank" rel="noopener">VMXCLUSIVE ↗</a></div>
     </div>
     <div class="hero-art" aria-label="Illustrated portrait framed by connected engineering systems">
-      <div class="art-halo"></div><span class="art-side-label">SYSTEMS / PEOPLE / PRODUCT</span><span class="art-index">FIG. 001 — VK</span>
+      <div class="art-halo"></div><span class="art-side-label">SYSTEMS / PEOPLE / PRODUCT</span><span class="art-index">FIG. 001 — VIPIN</span>
       <div class="art-frame">
         <svg viewBox="0 0 620 620" role="img" aria-label="Illustrated portrait of Vipin in a hoodie and backward cap, framed by glowing orbital rings and connected nodes">
           <defs>
@@ -557,7 +1083,7 @@ header{
     <div class="story-grid">
       <div class="story-visual">
         <div class="story-label">INDEPENDENT THINKING / COLLABORATIVE BUILDING</div>
-        <div class="story-monogram">VK<span>®</span></div>
+        <div class="story-monogram">BUILD<br>LEAD<br><span>SHIP.</span></div>
         <div class="story-bottom"><span>DESIGNING FOR<br>REAL PEOPLE</span><span>INDIA · 2026</span></div>
       </div>
       <div class="story-copy">
@@ -578,16 +1104,16 @@ header{
       <h2 class="section-title">Build with<br><em>intent.</em></h2>
       <p class="section-desc">I bring product context and engineering discipline together — from technical foundations to the details users notice.</p>
     </div>
-    <div class="stack-grid">
+    <div class="approach-grid">
       <article class="stack-cell"><div class="micro">01 / ARCHITECTURE</div><h4>Design for change</h4><p>Structure applications around clear responsibilities, predictable state and maintainable patterns — so features can evolve without making the codebase harder to work in.</p></article>
-      <article class="stack-cell"><div class="micro">03 / EXPERIENCE</div><h4>Engineer the details</h4><p>Pay attention to responsiveness, media playback, camera workflows, caching and runtime behaviour. Performance is part of the user experience, not a final polish step.</p></article>
+      <article class="stack-cell"><div class="micro">02 / EXPERIENCE</div><h4>Engineer the details</h4><p>Pay attention to responsiveness, media playback, camera workflows, caching and runtime behaviour. Performance is part of the user experience, not a final polish step.</p></article>
       <article class="stack-cell"><div class="micro">03 / LEADERSHIP</div><h4>Help teams move well</h4><p>Bring clarity to technical decisions, keep product outcomes in view and support engineers as they turn complex requirements into dependable releases.</p></article>
     </div>
   </section>
 
   <section class="container section reveal" id="experience">
     <div class="section-head">
-      <div class="section-no">02 / EXPERIENCE</div>
+      <div class="section-no">03 / EXPERIENCE</div>
       <h2 class="section-title">A path from<br><em>builder to lead.</em></h2>
       <p class="section-desc">Progressively broader ownership — from Android delivery and integrations to leading engineering for a growing consumer product.</p>
     </div>
