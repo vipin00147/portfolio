@@ -375,6 +375,26 @@ header{
 @media (pointer:coarse),(prefers-reduced-motion:reduce){
   .cursor-trail,.arrow-cursor{display:none!important}
 }
+
+/* Product-specific FreshBasket artwork */
+.project-visual.freshbasket{
+  background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.55),transparent 24%),linear-gradient(135deg,#c8e7a0,#e9d99c 55%,#f4a46f);
+}
+.fresh-scene{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.fresh-scene:before,.fresh-scene:after{
+  content:"";position:absolute;border:1px solid rgba(37,34,26,.16);border-radius:50%;
+}
+.fresh-scene:before{width:300px;height:300px;left:-105px;top:-140px}
+.fresh-scene:after{width:380px;height:380px;right:-180px;bottom:-250px}
+.fresh-basket-art{position:relative;width:220px;max-width:70%;height:auto;filter:drop-shadow(10px 16px 0 rgba(37,34,26,.12));transform:rotate(-5deg)}
+.fresh-sticker,.fresh-badge{
+  position:absolute;z-index:2;background:#1b2119;color:#e9f2d5;
+  font:.58rem var(--mono);letter-spacing:.08em;line-height:1.55;padding:10px 12px;
+  box-shadow:7px 8px 0 rgba(37,34,26,.13);
+}
+.fresh-sticker{left:8%;top:16%;transform:rotate(-7deg)}
+.fresh-badge{right:8%;bottom:13%;background:#d7ff58;color:#20221a;transform:rotate(5deg)}
+
 </style>
 </head>
 <body>
@@ -535,7 +555,7 @@ header{
     <div class="section-head">
       <div class="section-no">03 / SELECTED WORK</div>
       <h2 class="section-title">Proof of <em>build.</em></h2>
-      <p class="section-desc">A product at scale, an offline-first Android experiment, and a brand built outside the day job.</p>
+      <p class="section-desc">A real-time social platform, a grocery commerce app, and a brand built outside the day job.</p>
     </div>
     <div class="project-grid">
       <article class="project featured">
@@ -552,23 +572,37 @@ header{
         <div class="project-body">
           <div class="project-index">01 — PRODUCT AT SCALE</div>
           <h3>Currently. Built for connection.</h3>
-          <p>A live social platform I helped build from the start as a founding employee and later led as Senior Android Lead. It crossed 1 Million+ downloads, earned a 4.5-star Play Store rating and was featured on Shark Tank India Season 5.</p>
-          <div class="project-tags"><span class="tag">1M+ DOWNLOADS</span><span class="tag">4.5★ RATING</span><span class="tag">30+ TEAM</span><span class="tag">ANDROID LEADERSHIP</span></div>
+          <p>A real-time social platform for friends and real plans. Share what you're doing in one tap, see your crew on a live map, share your ETA, discover nearby events and let AI help tag the moment. I joined as one of its first employees and later led Android.</p>
+          <div class="project-tags"><span class="tag">LIVE FRIEND MAP</span><span class="tag">REAL-TIME ETA</span><span class="tag">AI MOMENT TAGGING</span><span class="tag">EVENT DISCOVERY</span><span class="tag">1M+ DOWNLOADS</span><span class="tag">4.5★ RATING</span><span class="tag">SHARK TANK INDIA S5</span></div>
           <a class="project-link" href="https://currently.club" target="_blank" rel="noopener">EXPLORE CURRENTLY <span>↗</span></a>
         </div>
       </article>
       <article class="project">
-        <div class="project-visual offline">
-          <div class="offline-art">
-            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 34 Q50 10 82 34 L76 75 Q50 92 24 75 Z" fill="none" stroke="#17191a" stroke-width="3"/><path d="M31 43 Q50 25 69 43 M50 43 V73" fill="none" stroke="#17191a" stroke-width="3"/><path d="M12 17 L88 83" stroke="#17191a" stroke-width="3"/><circle cx="50" cy="50" r="42" fill="none" stroke="#17191a" stroke-width="1" stroke-dasharray="3 5"/></svg>
-            <div class="offline-badge">OFFLINE<br>READY</div>
+        <div class="project-visual freshbasket">
+          <div class="fresh-scene">
+            <div class="fresh-sticker">PICKED FRESH<br>STOCKED WITH CARE</div>
+            <svg class="fresh-basket-art" viewBox="0 0 240 190" role="img" aria-label="Illustration of a grocery basket filled with fresh produce">
+              <path d="M57 79 Q62 25 120 24 Q178 25 183 79" fill="none" stroke="#25221a" stroke-width="8" stroke-linecap="round"/>
+              <path d="M31 76 L209 76 L188 169 Q120 187 52 169 Z" fill="#f5efe1" stroke="#25221a" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M47 103 Q120 116 193 103 M51 128 Q120 141 189 128 M57 153 Q120 166 183 153" fill="none" stroke="#d4c8ae" stroke-width="4"/>
+              <path d="M81 78 Q62 40 85 28 Q112 45 100 79Z" fill="#6f9e43" stroke="#25221a" stroke-width="3"/>
+              <path d="M112 76 Q94 34 122 13 Q148 39 132 78Z" fill="#9bc55d" stroke="#25221a" stroke-width="3"/>
+              <path d="M142 78 Q142 38 175 34 Q187 67 160 83Z" fill="#477d4c" stroke="#25221a" stroke-width="3"/>
+              <circle cx="78" cy="72" r="22" fill="#ff765e" stroke="#25221a" stroke-width="3"/>
+              <circle cx="157" cy="66" r="23" fill="#f1b84e" stroke="#25221a" stroke-width="3"/>
+              <path d="M77 50 Q82 43 89 49" fill="none" stroke="#477d4c" stroke-width="5" stroke-linecap="round"/>
+              <path d="M157 43 Q162 37 168 43" fill="none" stroke="#477d4c" stroke-width="5" stroke-linecap="round"/>
+              <path d="M105 77 Q113 54 127 58 Q133 73 120 84Z" fill="#a48bff" stroke="#25221a" stroke-width="3"/>
+            </svg>
+            <div class="fresh-badge">FRESH<br>BASKET</div>
           </div>
         </div>
         <div class="project-body">
-          <div class="project-index">02 — ANDROID EXPERIMENT</div>
-          <h3>Food delivery, without the signal.</h3>
-          <p>A personal Android project exploring how browsing and ordering flows can remain useful when connectivity drops.</p>
-          <div class="project-tags"><span class="tag">KOTLIN</span><span class="tag">MVVM</span><span class="tag">ROOM</span></div>
+          <div class="project-index">02 — GROCERY COMMERCE</div>
+          <h3>FreshBasket. Fresh finds, in one basket.</h3>
+          <p>An online grocery shopping app for fresh and exotic fruits, vegetables, nuts, dates, dairy, organic products, pantry essentials, baby food, tea, coffee and beverages. The store highlights carefully sourced produce, picked just days before it reaches the shelf.</p>
+          <div class="project-tags"><span class="tag">50K+ PLAY DOWNLOADS</span><span class="tag">ONLINE GROCERY</span><span class="tag">FRESH PRODUCE</span><span class="tag">SHOPPING EXPERIENCE</span></div>
+          <a class="project-link" href="https://play.google.com/store/apps/details?id=com.glaretech.freshbasket&amp;hl=en_IN" target="_blank" rel="noopener">VIEW ON GOOGLE PLAY <span>↗</span></a>
         </div>
       </article>
       <article class="project">
