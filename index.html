@@ -399,6 +399,47 @@ header{
 .project-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
 .project-actions .project-link{margin-top:22px}
 @media(max-width:480px){.project-actions{gap:14px}}
+
+/* Currently product screenshot gallery */
+.currently-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  padding:0 30px 30px;
+}
+.currently-shot{
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015)),#111117;
+  box-shadow:0 18px 44px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.currently-shot a{display:grid;place-items:center;overflow:hidden;background:#10151a}
+.currently-shot img{
+  display:block;
+  width:100%;
+  height:clamp(260px,34vw,460px);
+  object-fit:contain;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s ease;
+}
+.currently-shot:hover img{transform:scale(1.035);filter:saturate(1.08)}
+.currently-shot figcaption{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:12px 14px;color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.1);
+  font:.58rem var(--mono);letter-spacing:.09em;
+}
+@media(max-width:720px){
+  .currently-gallery{padding:0 18px 20px;gap:9px}
+  .currently-shot img{height:clamp(220px,54vw,360px)}
+}
+@media(max-width:480px){
+  .currently-gallery{grid-template-columns:1fr}
+  .currently-shot img{height:auto;max-height:460px;aspect-ratio:4/5}
+  .currently-shot figcaption{font-size:.54rem;padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -582,6 +623,20 @@ header{
             <a class="project-link" href="https://currently.club" target="_blank" rel="noopener">OFFICIAL WEBSITE <span>↗</span></a>
             <a class="project-link" href="https://play.google.com/store/apps/details?id=com.currently.android" target="_blank" rel="noopener">GOOGLE PLAY STORE <span>↗</span></a>
           </div>
+        </div>
+        <div class="currently-gallery" aria-label="Currently app screenshots">
+          <figure class="currently-shot">
+            <a href="https://play.google.com/store/apps/details?id=com.currently.android" target="_blank" rel="noopener" aria-label="View Currently on Google Play">
+              <img src="https://docstore.indusappstore.com/external/indus-images/preview_images/b0847a6198b4d28a3cb45d091d716df3.webp" alt="Currently app live map screen showing friends and their latest moments" loading="lazy" decoding="async">
+            </a>
+            <figcaption><span>01 / LIVE MAP</span><span>PEOPLE · PLACES</span></figcaption>
+          </figure>
+          <figure class="currently-shot">
+            <a href="https://play.google.com/store/apps/details?id=com.currently.android" target="_blank" rel="noopener" aria-label="View Currently on Google Play">
+              <img src="https://docstore.indusappstore.com/external/indus-images/preview_images/a4b40b8f67d3184e8928dc9800673afc.webp" alt="Currently app conversation screen coordinating a plan with friends" loading="lazy" decoding="async">
+            </a>
+            <figcaption><span>02 / MAKE PLANS</span><span>CHAT · CONNECT</span></figcaption>
+          </figure>
         </div>
       </article>
       <article class="project">
