@@ -323,6 +323,51 @@ header{
   }
 }
 
+
+/* CUSTOM CURSOR — desktop pointer only; touch and reduced-motion stay native */
+@media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button{cursor:none!important}
+  .cursor-dot,.cursor-ring{
+    position:fixed;left:0;top:0;z-index:1000;pointer-events:none;
+    border-radius:50%;opacity:0;will-change:transform,opacity;
+    transform:translate3d(-120px,-120px,0) translate(-50%,-50%);
+  }
+  .cursor-dot{
+    width:7px;height:7px;background:var(--acid);
+    box-shadow:0 0 14px rgba(215,255,88,.7);
+    transition:opacity .18s ease,width .2s ease,height .2s ease,background .2s ease;
+  }
+  .cursor-ring{
+    width:38px;height:38px;
+    border:1px solid rgba(215,255,88,.72);
+    background:rgba(215,255,88,.045);
+    box-shadow:0 0 24px rgba(215,255,88,.08),inset 0 1px 0 rgba(255,255,255,.24);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    transition:width .24s cubic-bezier(.2,.7,.2,1),height .24s cubic-bezier(.2,.7,.2,1),
+      border-color .24s ease,background .24s ease,box-shadow .24s ease,opacity .18s ease;
+  }
+  html.cursor-visible .cursor-dot,html.cursor-visible .cursor-ring{opacity:1}
+  html.cursor-hover .cursor-ring{
+    width:58px;height:58px;border-color:var(--violet);
+    background:rgba(164,139,255,.11);
+    box-shadow:0 0 34px rgba(164,139,255,.2),inset 0 1px 0 rgba(255,255,255,.32);
+  }
+  html.cursor-hover .cursor-dot{
+    width:4px;height:4px;background:var(--violet);
+    box-shadow:0 0 15px rgba(164,139,255,.9);
+  }
+  html.cursor-pressed .cursor-ring{
+    width:30px;height:30px;background:rgba(215,255,88,.2);
+    border-color:var(--acid);
+  }
+}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){
+  .cursor-dot,.cursor-ring{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -590,8 +635,59 @@ header{
   <div class="footer-links"><a href="https://github.com/vipin00147" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://www.linkedin.com/in/vipin-kumar-5572111a4" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="#top">BACK TO TOP ↑</a></div>
 </footer>
 
+
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
 <script>
 (() => {
+
+  // Custom cursor for mouse/trackpad users; native cursor remains on touch and reduced-motion devices.
+  const finePointer = window.matchMedia("(pointer:fine) and (hover:hover)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !reducedMotion) {
+    const ring = document.querySelector(".cursor-ring");
+    const dot = document.querySelector(".cursor-dot");
+    const root = document.documentElement;
+    if (ring && dot) {
+      root.classList.add("has-custom-cursor");
+      let pointerX = -120, pointerY = -120, ringX = pointerX, ringY = pointerY;
+      let frame = 0;
+      const moveRing = () => {
+        ringX += (pointerX - ringX) * 0.2;
+        ringY += (pointerY - ringY) * 0.2;
+        ring.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
+        if (Math.abs(pointerX - ringX) > 0.1 || Math.abs(pointerY - ringY) > 0.1) {
+          frame = requestAnimationFrame(moveRing);
+        } else {
+          frame = 0;
+        }
+      };
+      window.addEventListener("pointermove", event => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        dot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
+        root.classList.add("cursor-visible");
+        if (!frame) frame = requestAnimationFrame(moveRing);
+      }, { passive: true });
+      document.addEventListener("pointerover", event => {
+        if (event.target.closest("a,button,[role='button'],input,textarea,select,summary")) {
+          root.classList.add("cursor-hover");
+        }
+      });
+      document.addEventListener("pointerout", event => {
+        if (event.target.closest("a,button,[role='button'],input,textarea,select,summary") &&
+            !event.relatedTarget?.closest?.("a,button,[role='button'],input,textarea,select,summary")) {
+          root.classList.remove("cursor-hover");
+        }
+      });
+      window.addEventListener("pointerdown", () => root.classList.add("cursor-pressed"));
+      window.addEventListener("pointerup", () => root.classList.remove("cursor-pressed"));
+      document.addEventListener("pointerleave", () => root.classList.remove("cursor-visible"));
+      document.addEventListener("pointerenter", () => root.classList.add("cursor-visible"));
+    }
+  }
+
   const menuButton = document.getElementById("menuToggle");
   const nav = document.getElementById("siteNav");
   if (menuButton && nav) {
