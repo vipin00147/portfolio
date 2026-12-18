@@ -34,8 +34,8 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  if (!process.env.OPENAI_API_KEY) {
-    return res.status(503).json({ error: "AI service is not configured yet." });
+  if (!process.env.OPENAI_API_KEY || !process.env.OPENAI_MODEL) {
+    return res.status(503).json({ error: "AI service is not configured yet. Set OPENAI_API_KEY and OPENAI_MODEL." });
   }
 
   const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+        model: process.env.OPENAI_MODEL,
         temperature: 0.3,
         max_tokens: 450,
         messages: [
